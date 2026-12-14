@@ -2,7 +2,6 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
-import { createServer as createViteServer } from "vite";
 import {
   deleteDivarSession,
   extractContactPhonesAuthenticated,
@@ -290,7 +289,7 @@ function getSessionIdFromReq(req: express.Request): string | null {
   return null;
 }
 
-async function startServer() {
+export function createApp() {
   const app = express();
   app.use(express.json({ limit: "2mb" }));
 
@@ -763,7 +762,14 @@ async function startServer() {
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApp();
+
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -784,4 +790,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
