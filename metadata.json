@@ -1,0 +1,8 @@
+{
+  "name": "رادارجو — دستیار هوشمند جستجوی آگهی",
+  "description": "پلتفرم هوشمند جستجوی آگهی‌های دیوار، استخراج شماره تماس و ارسال پیام خودکار در چت با ربات هوش مصنوعی فارسی",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
